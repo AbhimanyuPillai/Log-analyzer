@@ -15,43 +15,25 @@ Command-Line Interface (CLI): Provides a clean, user-friendly interface using ar
 
 Formatted Reports: Generates a clear, easy-to-read report of all detected suspicious activities.
 
-How to Use
-To use this tool, you must have Python 3 and the sqlite3 module installed.
+## Try it with the sample log
 
-1. Loading Logs
-To load a log file into the database, use the --load argument followed by the name of the log file.
+From the repository directory, run these commands with Python 3. The script uses only the Python standard library.
 
-python log_analyzer.py --load security.log
+```sh
+python Final_project.py --load security.log
+python Final_project.py --check
+```
 
-This command will:
+On a fresh run, the first command loads eight synthetic entries into a local `logs.db` database. The second command reports `192.0.2.10` with four failed login attempts. The report includes only IP addresses with more than three failed logins.
 
-Create a new SQLite database file named logs.db (if one does not already exist).
+Each sample line uses the format `[YYYY-MM-DD HH:MM:SS] IPv4 EVENT_TYPE message`. Loading the same file again appends duplicate entries, so run the demo once per fresh database for the expected counts.
 
-Parse every line of security.log and insert the data as new records in the database.
+## Project structure
 
-2. Checking for Suspicious Activity
-To check the logs for suspicious activity, use the --check argument.
-
-python log_analyzer.py --check
-
-This command will:
-
-Query the logs.db database.
-
-Identify IP addresses with more than a predefined number of failed login attempts.
-
-Print a clean, formatted report of all suspicious IPs.
-
-Project Structure
-The project folder should contain the following files:
-
-log_analyzer.py: The main Python script containing all the program's logic.
-
-security.log: A sample log file that the tool will read and analyze.
-
-logs.db: The SQLite database file, which is created automatically when the --load command is run.
-
-README.md: This documentation file.
+- `Final_project.py` is the command-line script.
+- `security.log` contains synthetic events for the demo.
+- `logs.db` is the local SQLite database created by the load command.
+- `README.md` is this documentation.
 
 Challenges and Learning
 The primary challenge in this project was creating a robust regular expression to accurately parse every line of the log file, especially when dealing with the various data types (timestamps, IPs, and messages).
